@@ -28,3 +28,9 @@ data/nightly.log
 data/digest-latest.txt
 data/launchd.out
 data/launchd.err
+
+# --- Module 3: downloaded public filings, the local model, experiment output ---
+# All three can be recreated: fetch_filing.py, the first retrieve.py run, and retrieve.py.
+data/filings/
+data/models/
+data/retrieval/
