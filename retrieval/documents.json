@@ -1,0 +1,41 @@
+{
+  "_about": "Public documents the Module 3 experiment reads. fetch_filing.py finds each one on SEC EDGAR by the rule in 'find' and saves it to data/filings/<doc_id>.htm. Check each rule against EDGAR once; if a rule matches nothing or more than one filing, the script says so and skips it.",
+  "documents": [
+    {
+      "doc_id": "bwxt-2026q3-release",
+      "ticker": "BWXT",
+      "company": "BWX Technologies",
+      "doc_type": "earnings release",
+      "period": "Q3 2026",
+      "file": "exhibit-99.1",
+      "find": {"form": "8-K", "item": "2.02", "filed_between": ["2026-10-25", "2026-11-15"]}
+    },
+    {
+      "doc_id": "bwxt-2025q4-release",
+      "ticker": "BWXT",
+      "company": "BWX Technologies",
+      "doc_type": "earnings release",
+      "period": "Q4 2025",
+      "file": "exhibit-99.1",
+      "find": {"form": "8-K", "item": "2.02", "filed_between": ["2026-02-01", "2026-03-20"]}
+    },
+    {
+      "doc_id": "bwxt-2025-annual-report",
+      "ticker": "BWXT",
+      "company": "BWX Technologies",
+      "doc_type": "annual report",
+      "period": "FY 2025",
+      "file": "primary",
+      "find": {"form": "10-K", "period_end": "2025-12-31"}
+    },
+    {
+      "doc_id": "strl-2026q3-quarterly-report",
+      "ticker": "STRL",
+      "company": "Sterling Infrastructure",
+      "doc_type": "quarterly report",
+      "period": "Q3 2026",
+      "file": "primary",
+      "find": {"form": "10-Q", "period_end": "2026-09-30"}
+    }
+  ]
+}

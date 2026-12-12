@@ -335,3 +335,32 @@ MIT. See [LICENSE](LICENSE).
 
 Nothing here is investment advice. The tickers in the examples are ones I follow;
 the point is the tooling, not the picks.
+
+---
+
+## Module 3 — retrieval (in progress)
+
+Module 1 goes from a document to claims. Module 3 goes the other way: start
+from a claim you already have, and find the **one paragraph** in a long filing
+that settles it. It is for the claims Module 2 cannot check, because their
+answer is written in words or in a company-defined measure that is not tagged.
+
+```
+retrieval/documents.json  →  fetch_filing.py  →  data/filings/*.htm
+answer key (by hand)      →  retrieve.py      →  score table
+                                                 "right paragraph in the top 3?"
+                                                 "how often does a near miss come first?"
+```
+
+| Command | What it does |
+|---|---|
+| `python3 fetch_filing.py` | Download the public filings listed in `retrieval/documents.json` (needs `SEC_USER_AGENT`) |
+| `python3 retrieve.py --find "adjusted EBITDA" --doc bwxt-2026q3-release` | Print every chunk containing a phrase, for writing the answer key |
+| `python3 retrieve.py --no-meaning` | The experiment with exact-word search only |
+| `pip install -r requirements-retrieval.txt` then `python3 retrieve.py` | The full experiment: 4 ways of cutting × 3 ways of searching × filter on and off |
+| `python3 retrieve.py --show q02` | The top 3 chunks for one question, every method |
+| `python3 retrieve.py --read` | The AI reads only the winning chunk, must quote it, and Python checks the quote |
+
+The answer key comes first. Copy `retrieval/answer_key.template.json` to
+`retrieval/answer_key.json` and mark the right paragraph for each question
+before looking at any search result.

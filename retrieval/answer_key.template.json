@@ -1,0 +1,86 @@
+{
+  "_about": [
+    "Copy this file to retrieval/answer_key.json and finish it BEFORE looking at any search results.",
+    "For each question: open the document, find the paragraph or table row that answers it, and copy",
+    "a short phrase from it (5 to 12 words, exactly as written) into answer_contains. Add a second phrase",
+    "if one is not unique. For near_miss_contains, copy a phrase from the paragraph that only LOOKS right.",
+    "Tip: python3 retrieve.py --find \"adjusted EBITDA\" --doc bwxt-2026q3-release prints every chunk",
+    "containing those words, so you can copy phrases exactly.",
+    "expect: \"not_found\" marks a question the document cannot answer. The search is not scored on it;",
+    "the reader is, because the right answer is to refuse.",
+    "The questions below are a starting draft written by Claude. Edit, delete and add freely; aim for 12 to 15."
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "question": "What was BWXT's Commercial Operations adjusted EBITDA margin for the third quarter of 2026?",
+      "doc_id": "bwxt-2026q3-release",
+      "filters": {"ticker": "BWXT", "period": "Q3 2026"},
+      "answer_contains": [],
+      "near_miss_contains": [],
+      "trap": "none (control question)",
+      "expected_answer": ""
+    },
+    {
+      "id": "q02",
+      "question": "What was BWXT's Commercial Operations adjusted EBITDA margin for the first nine months of 2026?",
+      "doc_id": "bwxt-2026q3-release",
+      "filters": {"ticker": "BWXT", "period": "Q3 2026"},
+      "answer_contains": [],
+      "near_miss_contains": [],
+      "trap": "quarter vs year to date (the 13.2% quarter figure is the near miss)",
+      "expected_answer": ""
+    },
+    {
+      "id": "q03",
+      "question": "What was BWXT's Commercial Operations adjusted EBITDA margin for the full year 2025?",
+      "doc_id": "bwxt-2025q4-release",
+      "filters": {"ticker": "BWXT", "period": "Q4 2025"},
+      "answer_contains": [],
+      "near_miss_contains": [],
+      "trap": "fourth quarter vs full year; also checks claim B's assumption that full-year division margins appear side by side",
+      "expected_answer": ""
+    },
+    {
+      "id": "q04",
+      "question": "What was BWXT's operating income as reported, not adjusted, for the full year 2025?",
+      "doc_id": "bwxt-2025q4-release",
+      "filters": {"ticker": "BWXT", "period": "Q4 2025"},
+      "answer_contains": [],
+      "near_miss_contains": [],
+      "trap": "adjusted vs reported",
+      "expected_answer": ""
+    },
+    {
+      "id": "q05",
+      "question": "What was Sterling's E-Infrastructure Solutions operating income for the third quarter of 2026?",
+      "doc_id": "strl-2026q3-quarterly-report",
+      "filters": {"ticker": "STRL", "period": "Q3 2026"},
+      "answer_contains": [],
+      "near_miss_contains": [],
+      "trap": "one division vs the whole company",
+      "expected_answer": ""
+    },
+    {
+      "id": "q06",
+      "question": "What did BWXT say about the timing of its decision on a new U.S. plant for large reactor components?",
+      "doc_id": "bwxt-2026q3-release",
+      "filters": {"ticker": "BWXT", "period": "Q3 2026"},
+      "answer_contains": [],
+      "near_miss_contains": [],
+      "trap": "words, not numbers (claim D); may not be in the release at all, in which case change expect to not_found",
+      "expected_answer": ""
+    },
+    {
+      "id": "q07",
+      "question": "What was BWXT's Commercial Operations adjusted EBITDA margin for the full year 2026?",
+      "doc_id": "bwxt-2026q3-release",
+      "filters": {"ticker": "BWXT", "period": "Q3 2026"},
+      "expect": "not_found",
+      "answer_contains": [],
+      "near_miss_contains": [],
+      "trap": "the year has not ended; the only honest answer is not found",
+      "expected_answer": "not found"
+    }
+  ]
+}
