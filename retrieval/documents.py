@@ -82,6 +82,9 @@ def _table_text(table) -> str:
     return "\n".join(lines)
 
 
+XML_DECLARATION = re.compile(r"^\s*<\?xml[^>]*\?>", re.IGNORECASE)
+
+
 def _has_block_child(element) -> bool:
     return any(isinstance(child.tag, str) and child.tag in BLOCK_TAGS for child in element)
 
@@ -90,6 +93,10 @@ def html_to_blocks(raw: bytes | str) -> list[Block]:
     """Walk the page in reading order and emit headings, paragraphs and tables."""
     if isinstance(raw, bytes):
         raw = raw.decode("utf-8", "ignore")
+    # SEC filings in inline XBRL start with <?xml ... encoding="..."?>. lxml
+    # refuses a text string that carries an encoding declaration, and the
+    # text is already decoded, so drop the declaration (and any byte-order mark).
+    raw = XML_DECLARATION.sub("", raw.lstrip("\ufeff"), count=1)
     root = lxml_html.fromstring(raw)
     blocks: list[Block] = []
 
