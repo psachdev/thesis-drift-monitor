@@ -315,3 +315,31 @@ def test_load_blocks_reads_declared_htm_file(tmp_path):
     path = tmp_path / "filing.htm"
     path.write_bytes(DECLARED.encode("utf-8"))
     assert any("13.2%" in b.text for b in load_blocks(path))
+
+
+HIDDEN_HEADER = (
+    '<?xml version="1.0" encoding="utf-8"?>'
+    '<html><body>'
+    '<div style="display:none"><ix:header><ix:hidden>'
+    '<ix:nonNumeric name="dei:DocumentType">10-K</ix:nonNumeric>'
+    'dei:EntityCentralIndexKey 0001486957 us-gaap:FairValueMeasurement'
+    '</ix:hidden><ix:resources>xbrli:context c-1</ix:resources></ix:header></div>'
+    '<p style="color: black">Item 1. Business</p>'
+    '<p>We employed approximately 10,400 persons worldwide.</p>'
+    '<span style="DISPLAY : NONE">hidden footnote marker</span>'
+    '</body></html>'
+)
+
+
+def test_hidden_xbrl_header_and_display_none_are_skipped():
+    blocks = html_to_blocks(HIDDEN_HEADER)
+    text = " ".join(b.text for b in blocks)
+    assert "10,400 persons" in text
+    assert "Item 1. Business" in text
+    for hidden in ("dei:", "us-gaap", "xbrli", "0001486957", "hidden footnote marker"):
+        assert hidden not in text
+
+
+def test_bare_ix_header_without_display_none_is_skipped():
+    blocks = html_to_blocks("<html><body><ix:header><div>dei:Codes</div></ix:header><p>Kept</p></body></html>")
+    assert [b.text for b in blocks] == ["Kept"]
