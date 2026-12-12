@@ -343,3 +343,58 @@ def test_hidden_xbrl_header_and_display_none_are_skipped():
 def test_bare_ix_header_without_display_none_is_skipped():
     blocks = html_to_blocks("<html><body><ix:header><div>dei:Codes</div></ix:header><p>Kept</p></body></html>")
     assert [b.text for b in blocks] == ["Kept"]
+
+
+class _FakeEngine:
+    """Stands in for fastembed.TextEmbedding and records how it was called."""
+
+    made: list[dict] = []
+
+    def __init__(self, model, cache_dir=None, threads=None):
+        self.record = {"model": model, "threads": threads, "batches": []}
+        _FakeEngine.made.append(self.record)
+
+    def embed(self, texts, batch_size=256):
+        self.record["batches"].append(batch_size)
+        for t in texts:  # a generator, like the real library
+            yield [float(len(t)), 1.0, 0.5]
+
+
+@pytest.fixture
+def fake_fastembed(monkeypatch):
+    import types
+    module = types.ModuleType("fastembed")
+    module.TextEmbedding = _FakeEngine
+    monkeypatch.setitem(sys.modules, "fastembed", module)
+    monkeypatch.delenv("EMBED_BATCH", raising=False)
+    monkeypatch.delenv("EMBED_THREADS", raising=False)
+    _FakeEngine.made.clear()
+    return _FakeEngine
+
+
+def test_local_embedder_uses_small_batches_by_default(fake_fastembed):
+    from array import array
+    from retrieval.embed import DEFAULT_BATCH, local_embedder
+    embed = local_embedder()
+    vectors = embed(["one chunk", "another chunk", "one chunk"])
+    record = fake_fastembed.made[0]
+    assert record["batches"] == [DEFAULT_BATCH] and DEFAULT_BATCH <= 32
+    assert record["threads"] is None
+    assert all(isinstance(v, array) and v.itemsize == 4 for v in vectors)
+    assert list(vectors[0]) == list(vectors[2]) == [9.0, 1.0, 0.5]
+
+
+def test_local_embedder_reads_batch_and_threads_from_environment(fake_fastembed, monkeypatch):
+    from retrieval.embed import local_embedder
+    monkeypatch.setenv("EMBED_BATCH", "4")
+    monkeypatch.setenv("EMBED_THREADS", "1")
+    local_embedder()(["a chunk"])
+    assert fake_fastembed.made[0]["batches"] == [4]
+    assert fake_fastembed.made[0]["threads"] == 1
+
+
+def test_local_embedder_rejects_a_zero_batch(fake_fastembed, monkeypatch):
+    from retrieval.embed import local_embedder
+    monkeypatch.setenv("EMBED_BATCH", "0")
+    with pytest.raises(ValueError):
+        local_embedder()
