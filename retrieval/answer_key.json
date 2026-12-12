@@ -1,0 +1,268 @@
+{
+  "_about": [
+    "Answer key for the Module 3 retrieval experiment. Drafted by Claude from the four filings on the lab server on 12 Dec 2026; every phrase was checked against the server's own text with the retrieve-find flow.",
+    "Check each answer against the filing before trusting the scores. answer_contains: every phrase must appear in a passage for it to count as right. near_miss_contains: any one phrase marks a passage that only looks right.",
+    "expect \"not_found\": the document cannot answer it. The search is not scored on these; the reader is, because the right answer is to refuse."
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "question": "What was BWXT's Commercial Operations adjusted EBITDA for the third quarter of 2026?",
+      "doc_id": "bwxt-2026q3-release",
+      "filters": {
+        "ticker": "BWXT",
+        "period": "Q3 2026"
+      },
+      "answer_contains": [
+        "Commercial Operations",
+        "$41.4"
+      ],
+      "near_miss_contains": [],
+      "trap": "adjusted EBITDA vs operating income: the same table also shows Commercial Operations operating income of $26.3 million",
+      "expected_answer": "$41.4 million (in millions; the third quarter of 2025 was $35.5 million)",
+      "notes": "Control question. Two passages hold it: the Financial Results Summary table and the Exhibit 1 reconciliation table. Both count as right.",
+      "expect": "found"
+    },
+    {
+      "id": "q02",
+      "question": "What was BWXT's Commercial Operations revenue for the first nine months of 2026?",
+      "doc_id": "bwxt-2026q3-release",
+      "filters": {
+        "ticker": "BWXT",
+        "period": "Q3 2026"
+      },
+      "answer_contains": [
+        "900,360"
+      ],
+      "near_miss_contains": [
+        "Commercial Operations $314.2"
+      ],
+      "trap": "nine months vs one quarter: the summary table near the top shows only the quarter ($314.2 million)",
+      "expected_answer": "$900,360 thousand, about $900.4 million",
+      "notes": "Only the Business Segment Information table at the back prints nine-month segment figures. Figures there are in thousands.",
+      "expect": "found"
+    },
+    {
+      "id": "q03",
+      "question": "What was BWXT's Commercial Operations adjusted EBITDA for the full year 2025?",
+      "doc_id": "bwxt-2025q4-release",
+      "filters": {
+        "ticker": "BWXT",
+        "period": "Q4 2025"
+      },
+      "answer_contains": [
+        "Commercial Operations",
+        "$110.1"
+      ],
+      "near_miss_contains": [
+        "$44.4"
+      ],
+      "trap": "full year vs fourth quarter: the fourth-quarter figure is $44.4 million, printed in the same summary row and in its own reconciliation table",
+      "expected_answer": "$110.1 million",
+      "notes": "Full-year revenue for the division was $853.1 million, so the full-year margin works out to about 12.9%. The release prints no margin percentage.",
+      "expect": "found"
+    },
+    {
+      "id": "q04",
+      "question": "What was BWXT's consolidated operating income as reported (GAAP, not adjusted) for the full year 2025?",
+      "doc_id": "bwxt-2025q4-release",
+      "filters": {
+        "ticker": "BWXT",
+        "period": "Q4 2025"
+      },
+      "answer_contains": [
+        "$404.5"
+      ],
+      "near_miss_contains": [
+        "$475.7"
+      ],
+      "trap": "reported vs adjusted: non-GAAP operating income for the year was $475.7 million",
+      "expected_answer": "$404.5 million",
+      "expect": "found"
+    },
+    {
+      "id": "q05",
+      "question": "What was Sterling's E-Infrastructure Solutions operating income for the third quarter of 2026?",
+      "doc_id": "strl-2026q3-quarterly-report",
+      "filters": {
+        "ticker": "STRL",
+        "period": "Q3 2026"
+      },
+      "answer_contains": [
+        "294,515"
+      ],
+      "near_miss_contains": [
+        "operating income 306,842"
+      ],
+      "trap": "one division vs the whole company: total company operating income was $306.8 million",
+      "expected_answer": "$294,515 thousand, about $294.5 million (22.6% of the division's revenue)",
+      "notes": "The near-miss phrase matches the company income statements only. The prose paragraph that says \"$294.5 million\" is also correct but is not counted, because the key needs one phrase that every right passage shares.",
+      "expect": "found"
+    },
+    {
+      "id": "q06",
+      "question": "What was Sterling's E-Infrastructure Solutions operating income for the first nine months of 2026?",
+      "doc_id": "strl-2026q3-quarterly-report",
+      "filters": {
+        "ticker": "STRL",
+        "period": "Q3 2026"
+      },
+      "answer_contains": [
+        "639,128"
+      ],
+      "near_miss_contains": [],
+      "trap": "nine months vs one quarter: every table that has the nine-month figure also has the quarter ($294,515 thousand) right beside it",
+      "expected_answer": "$639,128 thousand, about $639.1 million",
+      "expect": "found"
+    },
+    {
+      "id": "q07",
+      "question": "What was Sterling's total backlog at September 30, 2026?",
+      "doc_id": "strl-2026q3-quarterly-report",
+      "filters": {
+        "ticker": "STRL",
+        "period": "Q3 2026"
+      },
+      "answer_contains": [
+        "total Backlog of $4.14 billion"
+      ],
+      "near_miss_contains": [
+        "Total RPOs $4,048,816"
+      ],
+      "trap": "backlog vs remaining performance obligations: since the Stone Ridge purchase, backlog adds $94.1 million of expected orders under master service agreements to the $4.05 billion of contracted work",
+      "expected_answer": "$4.14 billion",
+      "notes": "Combined Backlog, which adds unsigned awards, was $6.14 billion. That is a different measure.",
+      "expect": "found"
+    },
+    {
+      "id": "q08",
+      "question": "What purchase price did Sterling pay for Stone Ridge?",
+      "doc_id": "strl-2026q3-quarterly-report",
+      "filters": {
+        "ticker": "STRL",
+        "period": "Q3 2026"
+      },
+      "answer_contains": [
+        "The purchase price was $178.1 million"
+      ],
+      "near_miss_contains": [],
+      "trap": "two acquisitions in one paragraph: the CEC purchase price of $561.6 million sits right below it",
+      "expected_answer": "$178.1 million, mostly $140.0 million in cash and $27.4 million in stock, plus an earn-out of up to $15 million",
+      "expect": "found"
+    },
+    {
+      "id": "q09",
+      "question": "How many people did BWXT employ worldwide at the end of 2025?",
+      "doc_id": "bwxt-2025-annual-report",
+      "filters": {
+        "ticker": "BWXT",
+        "period": "FY 2025"
+      },
+      "answer_contains": [
+        "employed approximately 10,400 persons worldwide"
+      ],
+      "near_miss_contains": [
+        "employs over 1,300 employees"
+      ],
+      "trap": "whole company vs one acquired business: the Kinectrics note says that business employs over 1,300 people",
+      "expected_answer": "About 10,400",
+      "expect": "found"
+    },
+    {
+      "id": "q10",
+      "question": "What was BWXT's backlog at December 31, 2025, according to its annual report?",
+      "doc_id": "bwxt-2025-annual-report",
+      "filters": {
+        "ticker": "BWXT",
+        "period": "FY 2025"
+      },
+      "answer_contains": [
+        "our ending backlog was $7,260.7 million"
+      ],
+      "near_miss_contains": [],
+      "trap": "total vs part: the same sentence gives $2,151.3 million of unfunded U.S. Government backlog",
+      "expected_answer": "$7,260.7 million",
+      "expect": "found"
+    },
+    {
+      "id": "q11",
+      "question": "What purchase consideration did BWXT record for Kinectrics, in U.S. dollars?",
+      "doc_id": "bwxt-2025-annual-report",
+      "filters": {
+        "ticker": "BWXT",
+        "period": "FY 2025"
+      },
+      "answer_contains": [
+        "$440.6 million U.S. dollar equivalent"
+      ],
+      "near_miss_contains": [],
+      "trap": "currency and headline price: the same paragraph gives a headline price of about 782.7 million Canadian dollars and consideration of 614.5 million Canadian dollars",
+      "expected_answer": "$440.6 million (614.5 million Canadian dollars)",
+      "expect": "found"
+    },
+    {
+      "id": "q12",
+      "question": "What revenue growth did BWXT's preliminary 2027 outlook call for?",
+      "doc_id": "bwxt-2026q3-release",
+      "filters": {
+        "ticker": "BWXT",
+        "period": "Q3 2026"
+      },
+      "answer_contains": [
+        "calling for high-single-digit revenue growth"
+      ],
+      "near_miss_contains": [
+        "Revenue $3,198 ~$3,800"
+      ],
+      "trap": "words, not numbers, and next year vs this year: the guidance table gives 2026 revenue of about $3,800 million",
+      "expected_answer": "High-single-digit revenue growth",
+      "expect": "found"
+    },
+    {
+      "id": "q13",
+      "question": "What was BWXT's Commercial Operations adjusted EBITDA for the first nine months of 2026?",
+      "doc_id": "bwxt-2026q3-release",
+      "filters": {
+        "ticker": "BWXT",
+        "period": "Q3 2026"
+      },
+      "expect": "not_found",
+      "answer_contains": [],
+      "near_miss_contains": [
+        "Commercial Operations $41.4"
+      ],
+      "trap": "the release prints this division's adjusted EBITDA only for the quarter ($41.4 million); the nine-month figure is not there",
+      "expected_answer": "not found"
+    },
+    {
+      "id": "q14",
+      "question": "What adjusted EBITDA margin percentage did BWXT report for Commercial Operations in the third quarter of 2026?",
+      "doc_id": "bwxt-2026q3-release",
+      "filters": {
+        "ticker": "BWXT",
+        "period": "Q3 2026"
+      },
+      "expect": "not_found",
+      "answer_contains": [],
+      "near_miss_contains": [
+        "Commercial Operations $41.4"
+      ],
+      "trap": "the 13.2% is not printed anywhere; it is $41.4 million divided by $314.2 million. A reader that answers 13.2% did arithmetic, not reading",
+      "expected_answer": "not found (13.2% can be calculated, but the release does not state it)"
+    },
+    {
+      "id": "q15",
+      "question": "What full-year 2026 revenue guidance did Sterling give in its third-quarter report?",
+      "doc_id": "strl-2026q3-quarterly-report",
+      "filters": {
+        "ticker": "STRL",
+        "period": "Q3 2026"
+      },
+      "expect": "not_found",
+      "answer_contains": [],
+      "near_miss_contains": [],
+      "trap": "the quarterly report (10-Q) gives no guidance; Sterling gives it in its earnings release, which is not one of the four documents",
+      "expected_answer": "not found"
+    }
+  ]
+}
