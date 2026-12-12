@@ -19,6 +19,11 @@ from lxml import html as lxml_html
 BLOCK_TAGS = {"p", "div", "li", "h1", "h2", "h3", "h4", "h5", "h6", "td", "tr", "table", "ul", "ol"}
 HEADING_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
 SKIP_TAGS = {"script", "style", "head", "title"}
+# Inline XBRL filings (the 10-K especially) open with a block of machine
+# tagging codes inside <ix:header>, wrapped in a div styled display:none.
+# A reader never sees it, so search should not either.
+HIDDEN_TAGS = {"ix:header", "ix:hidden", "ix:references", "ix:resources"}
+DISPLAY_NONE = re.compile(r"display\s*:\s*none", re.IGNORECASE)
 
 # A bold line shorter than this, with no full stop at the end, reads as a heading.
 MAX_HEADING_CHARS = 120
@@ -85,6 +90,13 @@ def _table_text(table) -> str:
 XML_DECLARATION = re.compile(r"^\s*<\?xml[^>]*\?>", re.IGNORECASE)
 
 
+def _is_hidden(element, tag: str) -> bool:
+    """True for content a browser would not show: XBRL headers and display:none."""
+    if tag.lower() in HIDDEN_TAGS:
+        return True
+    return bool(DISPLAY_NONE.search(element.get("style") or ""))
+
+
 def _has_block_child(element) -> bool:
     return any(isinstance(child.tag, str) and child.tag in BLOCK_TAGS for child in element)
 
@@ -106,7 +118,7 @@ def html_to_blocks(raw: bytes | str) -> list[Block]:
 
     def walk(element) -> None:
         tag = element.tag if isinstance(element.tag, str) else ""
-        if tag in SKIP_TAGS:
+        if tag in SKIP_TAGS or (tag and _is_hidden(element, tag)):
             return
         if tag == "table":
             text = _table_text(element)
