@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT))
 
 from retrieval.answer_key import Question, is_answer, is_near_miss, load_key, score_one, summarize  # noqa: E402
 from retrieval.chunking import chunk_by_heading, chunk_fixed, chunk_with_context  # noqa: E402
-from retrieval.documents import load_blocks, text_to_blocks  # noqa: E402
+from retrieval.documents import html_to_blocks, load_blocks, text_to_blocks  # noqa: E402
 from retrieval.embed import CachedEmbedder  # noqa: E402
 from retrieval.reader import read_chunk, verify_quote  # noqa: E402
 from retrieval.search import WordIndex, apply_filter, fuse, search, tokenize  # noqa: E402
@@ -293,3 +293,25 @@ def test_document_list_is_well_formed():
     assert len(ids) == len(set(ids))
     for d in docs:
         assert d["file"] in ("exhibit-99.1", "primary") and d["find"]["form"]
+
+
+# --- SEC inline XBRL files start with an XML declaration ----------------------------
+
+DECLARED = (
+    '<?xml version="1.0" encoding="utf-8"?>\n'
+    '<html xmlns="http://www.w3.org/1999/xhtml"><body>'
+    '<p><b>Segment results</b></p><p>Margin was 13.2% for the quarter.</p>'
+    '</body></html>'
+)
+
+
+def test_html_with_xml_declaration_as_text_and_bytes():
+    for raw in (DECLARED, DECLARED.encode("utf-8"), "\ufeff" + DECLARED):
+        texts = [b.text for b in html_to_blocks(raw)]
+        assert "Margin was 13.2% for the quarter." in texts
+
+
+def test_load_blocks_reads_declared_htm_file(tmp_path):
+    path = tmp_path / "filing.htm"
+    path.write_bytes(DECLARED.encode("utf-8"))
+    assert any("13.2%" in b.text for b in load_blocks(path))
