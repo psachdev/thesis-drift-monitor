@@ -65,15 +65,21 @@ def _percent(value: float | None, comparison: str) -> str:
     return _money(value)
 
 
-def changes(entries) -> list[tuple]:
-    """Criteria whose verdict differs from the previous entry for that claim."""
+def changes(entries, since: str = "") -> list[tuple]:
+    """Criteria whose verdict differs from the previous entry for that claim.
+
+    `since` keeps only changes logged at or after that moment. The note passes
+    the start of the latest run: every entry carries its run's start time, so
+    this is exactly "what the latest run changed". Without it, a verdict that
+    changed in November was announced again every morning after.
+    """
     by_measure: dict[str, list] = {}
     for entry in sorted(entries, key=lambda e: e.logged_at):
         by_measure.setdefault(entry.measure_id, []).append(entry)
     out = []
     for measure_id, history in by_measure.items():
         for earlier, later in zip(history, history[1:]):
-            if earlier.verdict != later.verdict:
+            if earlier.verdict != later.verdict and later.logged_at >= since:
                 out.append((measure_id, earlier.verdict, later.verdict, later))
     return out
 
@@ -110,10 +116,14 @@ def render(now: datetime | None = None, full: bool = True) -> str:
         lines.extend(f"  - {error}" for error in last.errors)
 
     # 2. What changed. Usually nothing -- and that is the point.
-    changed = changes(entries)
+    changed = changes(entries, since=last.started_at)
     lines.append("")
     if not changed:
-        lines.append("Nothing changed.")
+        # Name the last change, so one that landed on a day nobody read the
+        # note is not lost.
+        earlier = max((c[3].logged_at for c in changes(entries)), default="")
+        lines.append("Nothing changed." + (
+            f" The last change was on {earlier[:10]}." if earlier else ""))
     else:
         lines.append("CHANGED")
         for measure_id, before, after, entry in changed:

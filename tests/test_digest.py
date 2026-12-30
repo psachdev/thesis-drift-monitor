@@ -133,3 +133,35 @@ def test_manual_claims_are_listed_not_hidden(workspace):
     text = digest.render(NOW, full=True)
     assert "Checked by hand" in text
     assert "Navy 30-year shipbuilding plan" in text
+
+
+def test_an_old_change_is_not_announced_again(workspace):
+    """The November verdicts were repeated every morning until this was fixed."""
+    append_run(RunSummary(started_at="2026-11-04T09:00:00+00:00"), workspace / "runs.jsonl")
+    append_run(RunSummary(started_at="2026-11-05T09:00:00+00:00"), workspace / "runs.jsonl")
+    append_entries([
+        entry("open", "2026-09-20T09:00:00+00:00"),
+        entry("fired", "2026-11-04T09:00:00+00:00", accession="acc-q3"),
+    ], workspace / "evidence.jsonl")
+    text = digest.render(datetime(2026, 11, 5, 12, tzinfo=timezone.utc))
+    assert "CHANGED" not in text
+    assert "Nothing changed. The last change was on 2026-11-04." in text
+    assert "WRONG" in text  # the verdict itself still stands in the list below
+
+
+def test_only_the_latest_runs_change_is_listed(workspace):
+    append_run(RunSummary(started_at="2026-11-10T09:00:00+00:00"), workspace / "runs.jsonl")
+    append_entries([
+        entry("open", "2026-09-20T09:00:00+00:00"),
+        entry("fired", "2026-11-04T09:00:00+00:00", accession="acc-old"),
+        entry("open", "2026-11-10T09:00:00+00:00", accession="acc-corrected"),
+    ], workspace / "evidence.jsonl")
+    text = digest.render(datetime(2026, 11, 10, 12, tzinfo=timezone.utc))
+    assert "acc-corrected" in text
+    assert "acc-old" not in text
+
+
+def test_no_change_ever_makes_no_claim_about_a_last_one(workspace):
+    append_run(RunSummary(started_at="2026-09-20T09:00:00+00:00"), workspace / "runs.jsonl")
+    append_entries([entry()], workspace / "evidence.jsonl")
+    assert "last change" not in digest.render(NOW)
