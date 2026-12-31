@@ -32,7 +32,8 @@ BASE_URL = os.environ.get("LLM_BASE_URL", "https://api.deepseek.com").rstrip("/"
 # judgment calls. Auditing kill criteria is a judgment call and measurably
 # better on the smart tier - it used roughly half the tokens to reach better
 # answers, so the extra cost per token is partly offset.
-MODEL_FAST = os.environ.get("LLM_MODEL_FAST", "deepseek-v4-flash")
+# "deepseek-v4-flash" was retired in September 2026 and is only forwarded for now.
+MODEL_FAST = os.environ.get("LLM_MODEL_FAST", "deepseek-flash")
 MODEL_SMART = os.environ.get("LLM_MODEL_SMART", "deepseek-v4-pro")
 
 # NOT the answer length. On a reasoning model this budget covers the hidden
@@ -57,20 +58,9 @@ def api_key() -> str:
     return key
 
 
-def complete_json(system: str, user: str, model: str,
-                  temperature: float = 0.2, timeout: int = 180) -> dict:
-    """One call, JSON back. Raises LLMError with something useful on failure."""
-    payload = {
-        "model": model,
-        "messages": [
-            {"role": "system", "content": system},
-            {"role": "user", "content": user},
-        ],
-        "temperature": temperature,
-        "max_tokens": MAX_TOKENS,
-        "response_format": {"type": "json_object"},
-    }
-
+def _post(payload: dict, timeout: int) -> dict:
+    """One request. Raises LLMError with something useful on failure."""
+    model = payload["model"]
     try:
         resp = requests.post(
             f"{BASE_URL}/chat/completions",
@@ -88,16 +78,61 @@ def complete_json(system: str, user: str, model: str,
         raise LLMError("401 Unauthorized. Check your API key.")
     if resp.status_code == 402:
         raise LLMError("402 Payment Required. Top up your balance.")
-    if resp.status_code == 400 and "model" in resp.text.lower():
+    if resp.status_code == 400 and "model" in resp.text.lower() and "reasoning_content" not in resp.text:
         raise LLMError(
-            f"400 on model '{model}'. DeepSeek retired the deepseek-chat and "
-            "deepseek-reasoner aliases in July 2026 - use deepseek-v4-flash or "
-            "deepseek-v4-pro, or set LLM_MODEL_FAST / LLM_MODEL_SMART."
+            f"400 on model '{model}'. DeepSeek's current names are deepseek-flash and "
+            "deepseek-v4-pro (deepseek-chat and deepseek-reasoner stopped in July 2026). "
+            "Set LLM_MODEL_FAST / LLM_MODEL_SMART to change them."
         )
     if resp.status_code != 200:
         raise LLMError(f"HTTP {resp.status_code}: {resp.text[:400]}")
+    return resp.json()
 
-    body = resp.json()
+
+def chat(messages: list[dict], model: str, tools: list[dict] | None = None,
+         thinking: bool = True, timeout: int = 300) -> dict:
+    """One turn of a conversation, with tools if given. Used by Module 4.
+
+    Returns {"message": ..., "usage": {"in", "cached", "out"}}. Append the message to
+    the conversation WHOLE. When tools are in use and thinking is on, DeepSeek needs
+    its own reasoning_content back on every later turn and answers 400 without it.
+    """
+    payload = {"model": model, "messages": messages, "max_tokens": MAX_TOKENS}
+    if tools:
+        payload["tools"] = tools
+    if "deepseek" in BASE_URL:       # DeepSeek's own switch; other providers reject it
+        payload["thinking"] = {"type": "enabled" if thinking else "disabled"}
+    if not thinking:
+        payload["temperature"] = 0.0     # has no effect when thinking is on
+
+    body = _post(payload, timeout)
+    choice, usage = body["choices"][0], body.get("usage") or {}
+    message = {k: v for k, v in choice["message"].items() if v is not None}
+    message.setdefault("role", "assistant")
+    message.setdefault("content", "")
+    if not message["content"].strip() and not message.get("tool_calls"):
+        raise LLMError(f"Empty reply (finish_reason={choice.get('finish_reason')}).")
+    return {"message": message,
+            "usage": {"in": usage.get("prompt_tokens") or 0,
+                      "cached": usage.get("prompt_cache_hit_tokens")
+                      or (usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0,
+                      "out": usage.get("completion_tokens") or 0}}
+
+
+def complete_json(system: str, user: str, model: str,
+                  temperature: float = 0.2, timeout: int = 180) -> dict:
+    """One call, JSON back. Raises LLMError with something useful on failure."""
+    payload = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ],
+        "temperature": temperature,
+        "max_tokens": MAX_TOKENS,
+        "response_format": {"type": "json_object"},
+    }
+    body = _post(payload, timeout)
     choice = body["choices"][0]
     message = choice["message"]
     content = (message.get("content") or "").strip()

@@ -364,3 +364,32 @@ answer key (by hand)      →  retrieve.py      →  score table
 The answer key comes first. Copy `retrieval/answer_key.template.json` to
 `retrieval/answer_key.json` and mark the right paragraph for each question
 before looking at any search result.
+
+---
+
+## Module 4 — tool use
+
+The AI may decide which sum to do. Python does every sum.
+
+```
+question + page of tables  →  the AI asks for a calculation  →  tooluse/tools.py runs it
+                              ↑______________ result goes back _____________|
+final answer  →  Python checks the number came from a calculation or the page  →  marked
+```
+
+The exam asks 15 questions about real BWXT and Sterling tables four ways: with and
+without the calculator, and with and without thinking time. The questions, answers and
+the tempting wrong answers are in `tooluse/questions.json`, written before any model saw them.
+
+| Command | What it does |
+|---|---|
+| `python3 exam.py --check` | Work out the answer key again. No AI |
+| `python3 exam.py` | The exam: 15 questions, four ways |
+| `python3 exam.py --runs 3` | Three times over, to see whether answers change |
+| `python3 exam.py --only t05 --details` | One question, with every calculation shown |
+
+Wrong answers are sorted by cause. "Wrong sum" means it calculated the wrong thing,
+which a calculator cannot cure. "Wrong arithmetic" means the right sum done badly, which it can.
+
+**Limits:** 15 questions, two companies, and the tables are handed to the AI, so this does
+not test Module 3's search. It is a working check. The graded set is Module 6.

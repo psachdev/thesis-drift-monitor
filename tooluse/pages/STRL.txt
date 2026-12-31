@@ -1,0 +1,19 @@
+[Sterling Infrastructure (STRL), third-quarter 2026 quarterly report: Segment Results]
+(In thousands) | Three Months Ended September 30, | Nine Months Ended September 30,
+Revenues | 2026 | % of Revenue | 2025 | % of Revenue | 2026 | % of Revenue | 2025 | % of Revenue
+E-Infrastructure Solutions | $1,302,739 | 83% | $417,106 | 60% | $2,805,472 | 79% | $945,775 | 55%
+Transportation Solutions | 165,224 | 11% | 170,490 | 25% | 454,779 | 13% | 487,948 | 28%
+Building Solutions | 95,964 | 6% | 101,423 | 15% | 297,530 | 8% | 300,713 | 17%
+Total Revenues | $1,563,927 | $689,019 | $3,557,781 | $1,734,436
+Operating Income
+E-Infrastructure Solutions | $294,515 | 22.6% | $106,614 | 25.6% | $639,128 | 22.8% | $237,023 | 25.1%
+Transportation Solutions | 30,232 | 18.3% | 24,377 | 14.3% | 73,162 | 16.1% | 61,605 | 12.6%
+Building Solutions | 5,666 | 5.9% | 10,752 | 10.6% | 20,371 | 6.8% | 32,959 | 11.0%
+Segment Operating Income | 330,413 | 21.1% | 141,743 | 20.6% | 732,661 | 20.6% | 331,587 | 19.1%
+Corporate G&A Expenses | (18,948) | (9,742) | (45,210) | (33,586)
+Acquisition Related Costs | (2,136) | (5,349) | (16,071) | (8,023)
+Earn-out Expense | (2,487) | (1,343) | (7,463) | (4,029)
+Total Operating Income | $306,842 | 19.6% | $125,309 | 18.2% | $663,917 | 18.7% | $285,949 | 16.5%
+
+[Sterling Infrastructure (STRL), third-quarter 2026 quarterly report: Backlog]
+At September 30, 2026, our RPOs were $4.05 billion and our estimated orders under MSAs were $94.1 million, resulting in a total Backlog of $4.14 billion. This compares to December 31, 2025, when RPOs were $3.01 billion and estimated MSAs orders were zero, resulting in a total Backlog of $3.01 billion. For the nine months ended September 30, 2026, the Backlog book-to-burn ratio was 1.3X. Unsigned Awards were $2.00 billion at September 30, 2026 and $300.7 million at December 31, 2025, resulting in Combined Backlog of $6.14 billion and $3.31 billion at September 30, 2026 and December 31, 2025, respectively, with a book-to-burn ratio of 1.9X for the nine months ended September 30, 2026.

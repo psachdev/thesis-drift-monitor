@@ -1,0 +1,143 @@
+[BWX Technologies (BWXT), third-quarter 2026 earnings release: Financial Results Summary]
+Three Months Ended September 30,
+2026 | 2025 | $ Change | % Change
+(Unaudited)(In millions, except per share amounts)
+Revenues
+Government Operations | $639.1 | $616.7 | $22.4 | 4%
+Commercial Operations | $314.2 | $251.0 | $63.2 | 25%
+Consolidated | $953.0 | $866.3 | $86.7 | 10%
+Operating Income
+Government Operations | $122.6 | $97.4 | $25.2 | 26%
+Commercial Operations | $26.3 | $24.0 | $2.3 | 10%
+Unallocated Corporate (Expense) | $(16.8) | $(8.0) | $(8.8) | 111%
+Consolidated | $132.1 | $113.3 | $18.7 | 17%
+Consolidated non-GAAP(1) | $149.7 | $125.9 | $23.8 | 19%
+EPS (Diluted)
+GAAP | $1.11 | $0.89 | $0.22 | 25%
+Non-GAAP(1) | $1.26 | $1.00 | $0.26 | 26%
+Net Income
+GAAP | $102.0 | $82.2 | $19.8 | 24%
+Non-GAAP(1) | $116.3 | $91.7 | $24.5 | 27%
+Adjusted EBITDA(1)
+Government Operations | $144.2 | $118.3 | $25.9 | 22%
+Commercial Operations | $41.4 | $35.5 | $5.9 | 17%
+Unallocated Corporate | $(5.9) | $(2.8) | $(3.1) | 112%
+Consolidated | $179.7 | $151.1 | $28.6 | 19%
+Cash Flows
+Operating Cash Flow(2) | $202.7 | $143.2 | $59.6 | 42%
+Capital Expenditures(2) | $52.3 | $48.3 | $4.0 | 8%
+Free Cash Flow(1) | $150.5 | $94.9 | $55.6 | 59%
+Dividends Paid(2) | $24.7 | $22.9 | $1.8 | 8%
+
+[BWX Technologies (BWXT), third-quarter 2026 earnings release: 2026 Guidance]
+(In millions, except per share amounts) | Year Ended | Year Ending | Year Ending
+December 31, 2025 | December 31, 2026 | December 31, 2026
+Results | Current Guidance | Prior Guidance
+Revenue | $3,198 | ~$3,800 | ~$3,800
+Adjusted EBITDA(1) | $574 | ~$667 | $662 - $672
+Non-GAAP(1) Earnings Per Share | $4.01 | $4.72 - $4.77 | $4.70 - $4.80
+Free Cash Flow(1) | $295 | $350 - $360 | $345 - $360
+
+[BWX Technologies (BWXT), third-quarter 2026 earnings release: Business Segment Information]
+Three Months Ended September 30, | Nine Months Ended September 30,
+2026 | 2025 | 2026 | 2025
+(Unaudited)(In thousands)
+REVENUES:
+Government Operations | $639,076 | $616,697 | $1,818,266 | $1,760,943
+Commercial Operations | 314,202 | 250,971 | 900,360 | 555,420
+Eliminations | (306) | (1,382) | (3,812) | (3,780)
+TOTAL | $952,972 | $866,286 | $2,714,814 | $2,312,583
+SEGMENT INCOME:
+Government Operations | $122,597 | $97,371 | $327,416 | $304,536
+Commercial Operations | 26,290 | 23,959 | 74,651 | 37,301
+SUBTOTAL | $148,887 | $121,330 | $402,067 | $341,837
+Unallocated Corporate | (16,810) | (7,981) | (49,160) | (29,434)
+TOTAL | $132,077 | $113,349 | $352,907 | $312,403
+DEPRECIATION AND AMORTIZATION:
+Government Operations | $20,529 | $18,762 | $59,818 | $56,080
+Commercial Operations | 11,149 | 7,865 | 28,716 | 18,127
+Corporate | 1,836 | 1,831 | 5,354 | 5,422
+TOTAL | $33,514 | $28,458 | $93,888 | $79,629
+CAPITAL EXPENDITURES:
+Government Operations | $21,563 | $25,703 | $64,206 | $59,973
+Commercial Operations | 26,905 | 21,368 | 65,201 | 51,278
+Corporate | 3,796 | 1,196 | 6,793 | 3,114
+TOTAL | $52,264 | $48,267 | $136,200 | $114,365
+BACKLOG:
+Government Operations | $6,481,803 | $5,905,020 | $6,481,803 | $5,905,020
+Commercial Operations | 2,074,387 | 1,484,111 | 2,074,387 | 1,484,111
+TOTAL | $8,556,190 | $7,389,131 | $8,556,190 | $7,389,131
+BOOKINGS:
+Government Operations | $323,006 | $2,086,092 | $2,758,269 | $3,724,775
+Commercial Operations | 215,216 | 159,342 | 679,183 | 880,957
+TOTAL | $538,222 | $2,245,434 | $3,437,452 | $4,605,732
+
+[BWX Technologies (BWXT), fourth-quarter 2025 earnings release: Financial Results Summary]
+Three Months Ended December 31, | Year Ended December 31,
+2025 | 2024 | $ Change | % Change | 2025 | 2024 | $ Change | % Change
+(Unaudited)(In millions, except per share amounts)
+Revenue
+Government Operations | $589.1 | $595.0 | $(5.9) | (1)% | $2,350.1 | $2,183.0 | $167.1 | 8%
+Commercial Operations | $297.7 | $152.3 | $145.3 | 95% | $853.1 | $524.0 | $329.1 | 63%
+Consolidated | $885.8 | $746.3 | $139.6 | 19% | $3,198.4 | $2,703.7 | $494.8 | 18%
+Operating Income
+Government Operations | $90.3 | $98.1 | $(7.7) | (8)% | $394.9 | $377.9 | $17.0 | 4%
+Commercial Operations | $20.4 | $14.9 | $5.6 | 37% | $57.7 | $46.8 | $10.9 | 23%
+Unallocated Corporate (Expense) | $(18.7) | $(20.7) | $2.0 | NM | $(48.1) | $(44.1) | $(4.0) | NM
+Consolidated | $92.1 | $92.3 | $(0.2) | —% | $404.5 | $380.6 | $23.9 | 6%
+Non-GAAP Operating Income
+Government Operations | $93.4 | $100.6 | $(7.2) | (7)% | $411.0 | $380.9 | $30.1 | 8%
+Commercial Operations | $37.2 | $19.1 | $18.0 | 94% | $86.8 | $55.9 | $30.9 | 55%
+Unallocated Corporate (Expense) | $(9.5) | $(11.9) | $2.4 | NM | $(22.1) | $(24.0) | $1.9 | NM
+Consolidated | $121.1 | $107.9 | $13.2 | 12% | $475.7 | $412.8 | $62.9 | 15%
+EPS (Diluted)
+GAAP | $1.01 | $0.77 | $0.24 | 31% | $3.58 | $3.07 | $0.51 | 17%
+Non-GAAP(1) | $1.08 | $0.92 | $0.16 | 17% | $4.01 | $3.33 | $0.68 | 20%
+Net Income
+GAAP | $93.7 | $71.1 | $22.6 | 32% | $329.9 | $282.3 | $47.6 | 17%
+Non-GAAP(1) | $100.0 | $84.8 | $15.2 | 18% | $368.9 | $306.6 | $62.2 | 20%
+Adjusted EBITDA(1)
+Government Operations | $110.9 | $116.7 | $(5.8) | (5)% | $479.1 | $441.9 | $37.3 | 8%
+Commercial Operations | $44.4 | $23.7 | $20.7 | 87% | $110.1 | $73.6 | $36.4 | 49%
+Corporate | $(7.7) | $(10.1) | $2.4 | NM | $(14.9) | $(16.9) | $1.9 | NM
+Consolidated | $147.5 | $130.3 | $17.2 | 13% | $574.3 | $498.7 | $75.6 | 15%
+Cash Flows
+Operating Cash Flow(2) | $127.0 | $276.9 | $(149.9) | (54)% | $479.8 | $408.4 | $71.4 | 17%
+Capital Expenditures(2) | $70.2 | $52.5 | $17.7 | 34% | $184.6 | $153.6 | $30.9 | 20%
+Free Cash Flow(1) | $56.8 | $224.4 | $(167.6) | (75)% | $295.3 | $254.8 | $40.5 | 16%
+Share Repurchases(2) | $— | $— | $— | NM | $30.0 | $20.0 | $10.0 | NM
+Dividends Paid(2) | $22.8 | $22.0 | $0.7 | 3% | $92.5 | $88.3 | $4.1 | 5%
+
+[BWX Technologies (BWXT), fourth-quarter 2025 earnings release: Business Segment Information]
+Three Months Ended December 31, | Year Ended December 31,
+2025 | 2024 | 2025 | 2024
+(Unaudited)(In thousands)
+REVENUES:
+Government Operations | $589,147 | $595,000 | $2,350,090 | $2,183,040
+Commercial Operations | 297,650 | 152,331 | 853,070 | 523,972
+Eliminations | (955) | (1,065) | (4,735) | (3,358)
+TOTAL | $885,842 | $746,266 | $3,198,425 | $2,703,654
+SEGMENT INCOME:
+Government Operations | $90,314 | $98,059 | $394,850 | $377,875
+Commercial Operations | 20,427 | 14,868 | 57,728 | 46,816
+SUBTOTAL | $110,741 | $112,927 | $452,578 | $424,691
+Unallocated Corporate | (18,684) | (20,666) | (48,119) | (44,084)
+TOTAL | $92,057 | $92,261 | $404,459 | $380,607
+DEPRECIATION AND AMORTIZATION:
+Government Operations | $19,122 | $16,079 | $75,202 | $61,027
+Commercial Operations | 8,673 | 4,554 | 26,801 | 17,708
+Corporate | 1,761 | 1,800 | 7,183 | 7,127
+TOTAL | $29,556 | $22,433 | $109,186 | $85,862
+CAPITAL EXPENDITURES:
+Government Operations | $38,472 | $28,050 | $98,445 | $81,063
+Commercial Operations | 25,803 | 19,620 | 77,081 | 62,773
+Corporate | 5,917 | 4,850 | 9,031 | 9,811
+TOTAL | $70,192 | $52,520 | $184,557 | $153,647
+BACKLOG:
+Government Operations | $5,541,291 | $3,912,580 | $5,541,291 | $3,912,580
+Commercial Operations | 1,719,401 | 929,880 | 1,719,401 | 929,880
+TOTAL | $7,260,692 | $4,842,460 | $7,260,692 | $4,842,460
+BOOKINGS:
+Government Operations | $225,397 | $1,762,228 | $3,950,171 | $2,878,808
+Commercial Operations | 528,774 | 446,438 | 1,409,732 | 670,288
+TOTAL | $754,171 | $2,208,666 | $5,359,903 | $3,549,096
