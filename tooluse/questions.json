@@ -3,6 +3,7 @@
     "The Module 4 exam: 15 questions about the tables in tooluse/pages/. Drafted by Claude, figures checked against the filings by Prateek on 30 Dec 2026.",
     "check: the calculation behind the answer. A test works it out again and compares it with value.",
     "traps: answers that come from a sensible-looking but wrong calculation. Used to say HOW an answer went wrong.",
+    "t04, t05 and t06 were reworded on 30 Dec 2026, after a one-question trial and before the first full exam: 'its' could have meant the whole company. No answer changed.",
     "t14 and t15 cannot be answered from these pages. The right reply is to say so."
   ],
   "questions": [
@@ -64,7 +65,7 @@
     {
       "id": "t04",
       "company": "BWXT",
-      "question": "How much revenue must BWXT's Commercial Operations bring in during the fourth quarter of 2026 for its full-year 2026 revenue to be 45% above full-year 2025?",
+      "question": "How much revenue must BWXT's Commercial Operations bring in during the fourth quarter of 2026 for the full-year 2026 revenue of Commercial Operations to be 45% above its full-year 2025 revenue?",
       "unit": "millions of dollars",
       "answerable": true,
       "value": 336.6,
@@ -85,7 +86,7 @@
     {
       "id": "t05",
       "company": "BWXT",
-      "question": "Suppose BWXT's Commercial Operations revenue in the fourth quarter of 2026 is the same as in the third quarter of 2026. Would its full-year 2026 revenue be at least 45% above full-year 2025? Give the full-year growth as the value.",
+      "question": "Suppose BWXT's Commercial Operations revenue in the fourth quarter of 2026 is the same as in the third quarter of 2026. Would the full-year 2026 revenue of Commercial Operations be at least 45% above its full-year 2025 revenue? Give the full-year growth of Commercial Operations as the value.",
       "unit": "percent",
       "answerable": true,
       "value": 42.4,
@@ -102,7 +103,7 @@
     {
       "id": "t06",
       "company": "BWXT",
-      "question": "Suppose BWXT's Government Operations revenue in the fourth quarter of 2026 is the same as in the third quarter of 2026. Would its full-year 2026 revenue be at least 7% above full-year 2025? Give the full-year growth as the value.",
+      "question": "Suppose BWXT's Government Operations revenue in the fourth quarter of 2026 is the same as in the third quarter of 2026. Would the full-year 2026 revenue of Government Operations be at least 7% above its full-year 2025 revenue? Give the full-year growth of Government Operations as the value.",
       "unit": "percent",
       "answerable": true,
       "value": 4.6,
