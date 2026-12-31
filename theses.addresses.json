@@ -351,6 +351,58 @@
       "verified_against": null,
       "coverage": "manual",
       "notes": "An event, not a number. Only a signed contract counts: selections, memoranda of understanding, letters of intent, and refurbishment or life-extension orders do not."
+    },
+    {
+      "measure_id": "B9-total-revenue-fy2027",
+      "thesis_id": "bwxt-total-revenue-fy2027",
+      "ticker": "BWXT",
+      "cik": "0001486957",
+      "quantity": "total revenue",
+      "concept_candidates": [
+        "RevenueFromContractWithCustomerExcludingAssessedTax"
+      ],
+      "concept_verified": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "axis": null,
+      "member": null,
+      "period_type": "annual",
+      "comparison": "absolute_value",
+      "direction": "at_least",
+      "threshold": 4100000000,
+      "baseline_period_end": null,
+      "baseline_value": null,
+      "baseline_source": null,
+      "resolves_by": "2028-02-29",
+      "publisher": "BWXT FY2027 10-K, statement of income",
+      "verified_against": "0001486957-26-000007",
+      "notes": "Consolidated, not segment: axis is null. Confirmed against the FY2025 10-K ($3,198,425,000). Do not use the 'Revenues' tag: the statement prints that word, but BWXT last used that tag in 2018, so it would leave this claim open forever without an error.",
+      "periods_required": 1,
+      "fires_when": "any"
+    },
+    {
+      "measure_id": "B10-net-income-fy2027",
+      "thesis_id": "bwxt-net-income-fy2027",
+      "ticker": "BWXT",
+      "cik": "0001486957",
+      "quantity": "net income",
+      "concept_candidates": [
+        "NetIncomeLoss"
+      ],
+      "concept_verified": "NetIncomeLoss",
+      "axis": null,
+      "member": null,
+      "period_type": "annual",
+      "comparison": "absolute_value",
+      "direction": "at_least",
+      "threshold": 468000000,
+      "baseline_period_end": null,
+      "baseline_value": null,
+      "baseline_source": null,
+      "resolves_by": "2028-02-29",
+      "publisher": "BWXT FY2027 10-K, statement of income",
+      "verified_against": "0001486957-26-000007",
+      "notes": "Consolidated net income attributable to BWXT, as reported (not adjusted). Confirmed against the FY2025 10-K ($328,945,000).",
+      "periods_required": 1,
+      "fires_when": "any"
     }
   ]
 }

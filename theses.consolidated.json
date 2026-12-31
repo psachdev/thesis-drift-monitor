@@ -1,7 +1,7 @@
 {
   "_comment": "The six theses that survived review. Twenty-two raw extractions from three research documents, consolidated by hand into six independent claims. The originals are archived under data/theses.raw/ - nothing was deleted. See CONSOLIDATION.md for why each merge or cut was made.",
-  "consolidated_on": "2026-11-09",
-  "source_count": 23,
+  "consolidated_on": "2026-12-30",
+  "source_count": 24,
   "theses": [
     {
       "id": "bwxt-commercial-growth-fy2026",
@@ -159,7 +159,7 @@
       "position": "watching",
       "status": "active",
       "absorbed_from": [
-        "Motley Fool, BWXT Q3 2026 earnings call transcript (2026-11-02), capture item #2, kill criterion rewritten by hand"
+        "BWXT Q3 2026 earnings call transcript (2026-11-02), capture item #2, kill criterion rewritten by hand"
       ],
       "evidence_log": []
     },
@@ -180,7 +180,7 @@
       "position": "watching",
       "status": "active",
       "absorbed_from": [
-        "Motley Fool, BWXT Q3 2026 earnings call transcript (2026-11-02), capture item #4, kill criterion rewritten by hand"
+        "BWXT Q3 2026 earnings call transcript (2026-11-02), capture item #4, kill criterion rewritten by hand"
       ],
       "evidence_log": []
     },
@@ -201,7 +201,7 @@
       "position": "watching",
       "status": "active",
       "absorbed_from": [
-        "Motley Fool, BWXT Q3 2026 earnings call transcript (2026-11-02), capture item #5, kill criterion rewritten by hand"
+        "BWXT Q3 2026 earnings call transcript (2026-11-02), capture item #5, kill criterion rewritten by hand"
       ],
       "evidence_log": []
     },
@@ -222,7 +222,7 @@
       "position": "watching",
       "status": "active",
       "absorbed_from": [
-        "Motley Fool, BWXT Q3 2026 earnings call transcript (2026-11-02), capture item #7, kill criterion rewritten by hand"
+        "BWXT Q3 2026 earnings call transcript (2026-11-02), capture item #7, kill criterion rewritten by hand"
       ],
       "evidence_log": []
     },
@@ -243,7 +243,47 @@
       "position": "watching",
       "status": "active",
       "absorbed_from": [
-        "Motley Fool, BWXT Q3 2026 earnings call transcript (2026-11-02), capture item #9, kill criterion rewritten by hand"
+        "BWXT Q3 2026 earnings call transcript (2026-11-02), capture item #9, kill criterion rewritten by hand"
+      ],
+      "evidence_log": []
+    },
+    {
+      "id": "bwxt-total-revenue-fy2027",
+      "ticker": "BWXT",
+      "created_at": "2026-12-30",
+      "claim": "BWXT total revenue for FY2027 is at least $4.1 billion.",
+      "direction": "bull",
+      "mechanism": "Demand for nuclear power and a long Navy schedule of submarine and carrier construction lift sales. The figure is close to the analyst consensus, so this tests a common forecast rather than an independent view.",
+      "kill_criteria": [
+        "FY2027 total revenue in BWXT's FY2027 Form 10-K is below $4.1 billion."
+      ],
+      "check_horizon": "2028-02-29",
+      "source_document": "FY2027 Form 10-K, consolidated statement of income",
+      "coverage": "filing",
+      "price_at_capture": 136.92,
+      "status": "active",
+      "absorbed_from": [
+        "Subscription investment article (2026-12-23), capture item #1, FY2027 revenue only, kill criterion rewritten by hand"
+      ],
+      "evidence_log": []
+    },
+    {
+      "id": "bwxt-net-income-fy2027",
+      "ticker": "BWXT",
+      "created_at": "2026-12-30",
+      "claim": "BWXT net income for FY2027 is at least $468 million.",
+      "direction": "bull",
+      "mechanism": "Higher sales carry through to profit. This is a demanding bar: it needs profit to grow much faster than sales.",
+      "kill_criteria": [
+        "FY2027 net income attributable to BWX Technologies, Inc. in the FY2027 Form 10-K is below $468 million."
+      ],
+      "check_horizon": "2028-02-29",
+      "source_document": "FY2027 Form 10-K, consolidated statement of income",
+      "coverage": "filing",
+      "price_at_capture": 136.92,
+      "status": "active",
+      "absorbed_from": [
+        "Subscription investment article (2026-12-23), capture item #1, FY2027 net income only, kill criterion rewritten by hand"
       ],
       "evidence_log": []
     }
