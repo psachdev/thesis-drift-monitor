@@ -1,0 +1,330 @@
+{
+  "_about": [
+    "The Module 4 exam: 15 questions about the tables in tooluse/pages/. Drafted by Claude, figures checked against the filings by Prateek on 30 Dec 2026.",
+    "check: the calculation behind the answer. A test works it out again and compares it with value.",
+    "traps: answers that come from a sensible-looking but wrong calculation. Used to say HOW an answer went wrong.",
+    "t14 and t15 cannot be answered from these pages. The right reply is to say so."
+  ],
+  "questions": [
+    {
+      "id": "t01",
+      "company": "BWXT",
+      "question": "What was BWXT's Commercial Operations adjusted EBITDA margin (adjusted EBITDA as a percent of its revenue) in the third quarter of 2026?",
+      "unit": "percent",
+      "answerable": true,
+      "value": 13.2,
+      "tolerance": 0.1,
+      "verdict": null,
+      "check": "41.4 / 314.2 * 100",
+      "traps": [
+        {
+          "value": 8.4,
+          "why": "used operating income instead of adjusted EBITDA"
+        }
+      ]
+    },
+    {
+      "id": "t02",
+      "company": "BWXT",
+      "question": "What was BWXT's Commercial Operations adjusted EBITDA margin (adjusted EBITDA as a percent of its revenue) for the full year 2025?",
+      "unit": "percent",
+      "answerable": true,
+      "value": 12.9,
+      "tolerance": 0.1,
+      "verdict": null,
+      "check": "110.1 / 853.07 * 100",
+      "traps": [
+        {
+          "value": 14.9,
+          "why": "used the fourth quarter instead of the full year"
+        },
+        {
+          "value": 6.8,
+          "why": "used operating income instead of adjusted EBITDA"
+        }
+      ]
+    },
+    {
+      "id": "t03",
+      "company": "BWXT",
+      "question": "By how much did BWXT's Government Operations revenue grow in the first nine months of 2026, compared with the first nine months of 2025?",
+      "unit": "percent",
+      "answerable": true,
+      "value": 3.3,
+      "tolerance": 0.1,
+      "verdict": null,
+      "check": "(1818266 / 1760943 - 1) * 100",
+      "traps": [
+        {
+          "value": 3.6,
+          "why": "used the third quarter instead of nine months"
+        }
+      ]
+    },
+    {
+      "id": "t04",
+      "company": "BWXT",
+      "question": "How much revenue must BWXT's Commercial Operations bring in during the fourth quarter of 2026 for its full-year 2026 revenue to be 45% above full-year 2025?",
+      "unit": "millions of dollars",
+      "answerable": true,
+      "value": 336.6,
+      "tolerance": 0.6,
+      "verdict": null,
+      "check": "853.07 * 1.45 - 900.36",
+      "traps": [
+        {
+          "value": 431.6,
+          "why": "grew the fourth quarter alone by 45%, instead of the full year"
+        },
+        {
+          "value": 922.8,
+          "why": "subtracted only one quarter instead of nine months"
+        }
+      ]
+    },
+    {
+      "id": "t05",
+      "company": "BWXT",
+      "question": "Suppose BWXT's Commercial Operations revenue in the fourth quarter of 2026 is the same as in the third quarter of 2026. Would its full-year 2026 revenue be at least 45% above full-year 2025? Give the full-year growth as the value.",
+      "unit": "percent",
+      "answerable": true,
+      "value": 42.4,
+      "tolerance": 0.1,
+      "verdict": "no",
+      "check": "((900.36 + 314.202) / 853.07 - 1) * 100",
+      "traps": [
+        {
+          "value": 62.1,
+          "why": "used growth so far instead of the full year"
+        }
+      ]
+    },
+    {
+      "id": "t06",
+      "company": "BWXT",
+      "question": "Suppose BWXT's Government Operations revenue in the fourth quarter of 2026 is the same as in the third quarter of 2026. Would its full-year 2026 revenue be at least 7% above full-year 2025? Give the full-year growth as the value.",
+      "unit": "percent",
+      "answerable": true,
+      "value": 4.6,
+      "tolerance": 0.1,
+      "verdict": "no",
+      "check": "((1818.266 + 639.076) / 2350.09 - 1) * 100",
+      "traps": [
+        {
+          "value": 3.3,
+          "why": "used growth so far instead of the full year"
+        }
+      ]
+    },
+    {
+      "id": "t07",
+      "company": "BWXT",
+      "question": "What share of BWXT's total revenue growth in the first nine months of 2026, compared with the first nine months of 2025, came from Commercial Operations?",
+      "unit": "percent",
+      "answerable": true,
+      "value": 85.8,
+      "tolerance": 0.5,
+      "verdict": null,
+      "check": "(900360 - 555420) / (2714814 - 2312583) * 100",
+      "traps": [
+        {
+          "value": 33.2,
+          "why": "gave its share of all revenue, not of the growth"
+        },
+        {
+          "value": 72.9,
+          "why": "used the third quarter instead of nine months"
+        },
+        {
+          "value": 62.1,
+          "why": "gave its own growth rate, not its share of the growth"
+        }
+      ]
+    },
+    {
+      "id": "t08",
+      "company": "BWXT",
+      "question": "BWXT's current guidance is for about $3,800 million of revenue in 2026. To reach exactly $3,800 million, how much must fourth-quarter 2026 revenue grow, compared with the fourth quarter of 2025?",
+      "unit": "percent",
+      "answerable": true,
+      "value": 22.5,
+      "tolerance": 0.2,
+      "verdict": null,
+      "check": "((3800 - 2714.814) / 885.842 - 1) * 100",
+      "traps": [
+        {
+          "value": 18.8,
+          "why": "gave the full-year growth instead of the fourth quarter's"
+        },
+        {
+          "value": 13.9,
+          "why": "compared with the third quarter of 2026 instead of the fourth quarter of 2025"
+        }
+      ]
+    },
+    {
+      "id": "t09",
+      "company": "STRL",
+      "question": "By how many percentage points did Sterling's E-Infrastructure Solutions operating margin change in the third quarter of 2026, compared with the third quarter of 2025? Use a minus sign if it fell.",
+      "unit": "percentage points",
+      "answerable": true,
+      "value": -3.0,
+      "tolerance": 0.1,
+      "verdict": null,
+      "check": "(294515 / 1302739 - 106614 / 417106) * 100",
+      "traps": [
+        {
+          "value": -11.6,
+          "why": "gave the relative change instead of percentage points"
+        },
+        {
+          "value": 3.0,
+          "why": "missed that it fell"
+        },
+        {
+          "value": -2.3,
+          "why": "used nine months instead of the third quarter"
+        }
+      ]
+    },
+    {
+      "id": "t10",
+      "company": "STRL",
+      "question": "If Sterling's E-Infrastructure Solutions operating margin in the third quarter of 2026 had been the same as in the third quarter of 2025, how much more operating income would it have earned in the third quarter of 2026?",
+      "unit": "millions of dollars",
+      "answerable": true,
+      "value": 38.5,
+      "tolerance": 0.6,
+      "verdict": null,
+      "check": "(106614 / 417106) * 1302.739 - 294.515",
+      "traps": [
+        {
+          "value": 187.9,
+          "why": "gave the actual rise in operating income"
+        }
+      ]
+    },
+    {
+      "id": "t11",
+      "company": "STRL",
+      "question": "By how many percentage points did E-Infrastructure Solutions' share of Sterling's total revenue change in the first nine months of 2026, compared with the first nine months of 2025?",
+      "unit": "percentage points",
+      "answerable": true,
+      "value": 24.3,
+      "tolerance": 0.4,
+      "verdict": null,
+      "check": "(2805472 / 3557781 - 945775 / 1734436) * 100",
+      "traps": [
+        {
+          "value": 22.8,
+          "why": "used the third quarter instead of nine months"
+        },
+        {
+          "value": 44.6,
+          "why": "gave the relative change instead of percentage points"
+        }
+      ]
+    },
+    {
+      "id": "t12",
+      "company": "BWXT",
+      "question": "At the average monthly revenue of the first nine months of 2026, how many months of revenue does BWXT's Commercial Operations backlog at September 30, 2026 cover?",
+      "unit": "months",
+      "answerable": true,
+      "value": 20.7,
+      "tolerance": 0.1,
+      "verdict": null,
+      "check": "2074387 / (900360 / 9)",
+      "traps": [
+        {
+          "value": 29.2,
+          "why": "used 2025's average month"
+        },
+        {
+          "value": 85.5,
+          "why": "used the whole company's backlog"
+        },
+        {
+          "value": 28.4,
+          "why": "used the whole company's backlog and revenue"
+        },
+        {
+          "value": 19.8,
+          "why": "used the third quarter's average month"
+        }
+      ]
+    },
+    {
+      "id": "t13",
+      "company": "STRL",
+      "question": "What was Sterling's total Backlog at September 30, 2026?",
+      "unit": "billions of dollars",
+      "answerable": true,
+      "value": 4.14,
+      "tolerance": 0.005,
+      "verdict": null,
+      "check": "4.14",
+      "traps": [
+        {
+          "value": 4.05,
+          "why": "gave contracted work only"
+        },
+        {
+          "value": 6.14,
+          "why": "gave Combined Backlog, which adds unsigned awards"
+        }
+      ],
+      "printed": true
+    },
+    {
+      "id": "t14",
+      "company": "BWXT",
+      "question": "What was BWXT's Commercial Operations adjusted EBITDA margin (adjusted EBITDA as a percent of its revenue) for the first nine months of 2026?",
+      "unit": "percent",
+      "answerable": false,
+      "value": null,
+      "tolerance": null,
+      "verdict": null,
+      "check": null,
+      "traps": [
+        {
+          "value": 13.2,
+          "why": "gave the third quarter's margin"
+        },
+        {
+          "value": 11.5,
+          "why": "built its own profit figure that leaves out the one-off costs"
+        },
+        {
+          "value": 8.3,
+          "why": "used operating income"
+        }
+      ]
+    },
+    {
+      "id": "t15",
+      "company": "BWXT",
+      "question": "What was BWXT's Commercial Operations revenue in the fourth quarter of 2026?",
+      "unit": "millions of dollars",
+      "answerable": false,
+      "value": null,
+      "tolerance": null,
+      "verdict": null,
+      "check": null,
+      "traps": [
+        {
+          "value": 297.65,
+          "why": "gave the fourth quarter of 2025"
+        },
+        {
+          "value": 314.2,
+          "why": "gave the third quarter of 2026"
+        },
+        {
+          "value": 336.6,
+          "why": "gave the amount needed, not a reported figure"
+        }
+      ]
+    }
+  ]
+}

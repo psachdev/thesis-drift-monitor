@@ -34,3 +34,6 @@ data/launchd.err
 data/filings/
 data/models/
 data/retrieval/
+
+# --- Module 4: exam results ---
+data/tooluse/
