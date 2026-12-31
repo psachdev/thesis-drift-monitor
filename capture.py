@@ -134,7 +134,7 @@ def read_text(path: Path) -> str:
 
 def clean(raw: str) -> str:
     """Normalise the mess that comes out of print-to-PDF."""
-    # Ligatures and smart quotes -> ascii equivalents. Fidelity and Fool PDFs
+    # Ligatures and smart quotes -> ascii equivalents. Research PDFs
     # both produce these, and they show up as 'lifed' for 'lifted' etc.
     text = unicodedata.normalize("NFKD", raw)
     text = text.replace("\u2019", "'").replace("\u201c", '"').replace("\u201d", '"')
